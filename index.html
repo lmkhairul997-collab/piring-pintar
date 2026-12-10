@@ -159,6 +159,10 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 .obact .btn{flex:1 1 200px}
 .meal h3 em{font-style:normal;font-weight:500;color:var(--mute)}
 @media(max-width:600px){.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.u{padding-right:6px}.u i{font-size:13px}}
+.photo{display:inline-flex;align-items:center;gap:8px;position:relative}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;margin:16px 0 0}
+.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+#adv{white-space:pre-wrap;font-size:15px;margin-top:10px}
 .note{font-size:13px;color:var(--mute);margin:12px 0 0}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,200px) minmax(0,1fr)}.week{grid-column:1/-1}main{grid-template-columns:1fr}}
 @media(max-width:600px){.lims{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.ring{max-width:190px}#dlabel{min-width:120px}.targets{grid-template-columns:repeat(2,minmax(0,1fr))}.man{grid-template-columns:1fr 1fr}.man button{grid-column:1/-1}th,td{padding:6px 4px;font-size:13px}}
@@ -192,6 +196,18 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
   <section class="card" id="addc">
     <h2>Catat makanan</h2>
     <div class="seg" id="meals" role="group" aria-label="Waktu makan"></div>
+    <div id="aibox" hidden>
+      <textarea id="food" placeholder="Ketik makananmu, mis. nasi goreng telur 1 piring dan es teh manis" maxlength="600" aria-label="Deskripsi makanan" style="margin-top:12px"></textarea>
+      <div class="row">
+        <button class="btn" type="button" id="go">Analisis dengan AI</button>
+        <label class="ghost photo" for="img"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Foto makanan<input type="file" id="img" accept="image/*"></label>
+      </div>
+      <div id="thumb"><img alt="Foto yang dipilih"><span>Foto siap dianalisis</span><button class="x" type="button" id="unimg" aria-label="Hapus foto">×</button></div>
+      <div class="tries" id="tries"></div>
+      <div class="msg" id="aimsg"></div>
+      <div class="result" id="res" hidden></div>
+      <p class="or">atau pilih dari daftar</p>
+    </div>
     <div class="man" style="margin-top:12px">
       <label>Cari makanan<input type="search" id="mfq" placeholder="mis. tempe, bakso, kopi" aria-label="Cari makanan" autocomplete="off"></label>
       <label>Porsi<input type="number" id="mq" min="0.25" step="0.25" value="1"></label>
@@ -222,6 +238,7 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
   <section class="card">
     <h2>Saran hari ini</h2>
     <ul id="tips" class="tips"></ul>
+    <div id="aiadv" hidden><div class="row"><button class="ghost" type="button" id="ask">Minta saran AI</button></div><div id="adv"></div></div>
   </section>
   <section class="card">
     <h2>Kebutuhan gizimu</h2>
@@ -455,7 +472,7 @@ function addItems(items){
 function say(t,err){const m=$('#msg');m.textContent=t;m.classList.toggle('err',!!err)}
 
 /* ---- events ---- */
-$('#meals').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;meal=b.dataset.m;renderMeals()});
+$('#meals').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;meal=b.dataset.m;renderMeals();if(typeof renderPending==='function'&&pending)renderPending()});
 const MINE='piring-pintar-makanan';
 let mine=[];try{mine=JSON.parse(localStorage.getItem(MINE)||'[]')}catch(e){}
 const allFoods=()=>mine.concat(FOODS);
@@ -510,6 +527,80 @@ $('#o-cancel').addEventListener('click',closeProfile);
 $('#ob').addEventListener('keydown',e=>{if(e.key==='Escape'&&!firstRun)closeProfile()});
 $('#openp').addEventListener('click',()=>openProfile(false));
 $('#editp').addEventListener('click',()=>openProfile(false));
+
+/* ---- AI (Netlify Function /api/gizi) ---- */
+const API='/api/gizi';
+let aiOn=false,imgBlob=null,pending=null,busy=false;
+function aisay(t,err){const m=$('#aimsg');m.textContent=t;m.classList.toggle('err',!!err)}
+async function shrink(file){
+  const bmp=await createImageBitmap(file);const k=Math.min(1,1024/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(r,'image/jpeg',.82));
+}
+const toB64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(b)});
+async function post(body){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),60000);
+  try{
+    const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ctl.signal});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||'Gagal ('+r.status+').');
+    return j;
+  }catch(e){throw new Error(e.name==='AbortError'?'Waktu habis. Coba lagi.':!navigator.onLine?'Tidak ada internet. AI butuh koneksi; daftar makanan tetap bisa dipakai.':e.message)}
+  finally{clearTimeout(t)}
+}
+async function analyze(){
+  const txt=$('#food').value.trim();
+  if(!txt&&!imgBlob){aisay('Tulis makanan atau pilih foto dulu.',1);$('#food').focus();return}
+  if(busy)return;busy=true;$('#go').disabled=true;aisay('AI sedang menghitung gizi…');$('#res').hidden=true;
+  try{
+    const out=await post({mode:'food',text:txt,image:imgBlob?await toB64(imgBlob):undefined});
+    const items=Array.isArray(out.items)?out.items.slice(0,12).map(cleanE):[];
+    if(!items.length){aisay(String(out.tip||'Tidak ada makanan yang dikenali. Coba jelaskan lebih rinci.'),1);return}
+    pending={items:items.map(i=>({...i,q:1})),tip:String(out.tip||'')};renderPending();aisay('');
+  }catch(e){aisay(e.message,1)}
+  finally{busy=false;$('#go').disabled=false}
+}
+function renderPending(){
+  const R=$('#res');if(!pending){R.hidden=true;R.innerHTML='';return}
+  const tot=sum(pending.items.map(i=>scale(i,i.q)));
+  R.hidden=false;
+  R.innerHTML=`<p class="note" style="margin:0 0 6px">Perkiraan AI. Ubah jumlah porsi bila perlu. P, K, L, Gula dalam gram; Kol. dalam mg.</p><div class="scroll"><table><thead><tr><th>Makanan</th><th>Porsi ×</th><th>kkal</th><th>P</th><th>K</th><th>L</th><th>Gula</th><th>Kol.</th></tr></thead><tbody>${pending.items.map((i,n)=>{const x=scale(i,i.q);return `<tr><td>${esc(i.name)}<small>${esc(i.portion)}</small></td><td><input type="number" min="0" step="0.25" value="${i.q}" data-q="${n}" aria-label="Jumlah porsi ${esc(i.name)}" id="q${n}"></td><td>${r0(x.kcal)}</td><td>${r1(x.p)}</td><td>${r1(x.c)}</td><td>${r1(x.f)}</td><td>${r1(x.sugar)}</td><td>${r0(x.chol)}</td></tr>`}).join('')}
+  <tr><td><b>Total</b></td><td></td><td><b>${r0(tot.kcal)}</b></td><td><b>${r1(tot.p)}</b></td><td><b>${r1(tot.c)}</b></td><td><b>${r1(tot.f)}</b></td><td><b>${r1(tot.sugar)}</b></td><td><b>${r0(tot.chol)}</b></td></tr></tbody></table></div>
+  ${pending.tip?`<div class="tip">${esc(pending.tip)}</div>`:''}
+  <div class="row"><button class="btn" type="button" id="save">Simpan ke ${esc(MEALS.find(m=>m[0]===meal)[1].toLowerCase())}</button><button class="ghost" type="button" id="drop">Batal</button></div>`;
+}
+async function advise(){
+  const T=targets(profile),list=ofDay(day),x=sum(list),b=$('#ask');
+  b.disabled=true;$('#adv').textContent='Sedang berpikir…';
+  const ctx=`Tanggal: ${label(day)}. Jam sekarang: ${new Date().getHours()}:00.
+Profil: ${profile.sex==='l'?'laki-laki':'perempuan'}, ${profile.age} th, ${profile.w} kg, ${profile.h} cm. Tujuan: ${profile.goal<0?'turunkan berat':profile.goal>0?'naikkan berat':'jaga berat'}.
+Target: ${T.kcal} kkal, protein ${T.p} g, karbo ${T.c} g, lemak ${T.f} g, serat ${T.fiber} g, gula maks ${T.sugar} g, kolesterol maks ${T.chol} mg.
+Sudah dimakan: ${r0(x.kcal)} kkal, protein ${r0(x.p)} g, karbo ${r0(x.c)} g, lemak ${r0(x.f)} g, serat ${r1(x.fiber)} g, gula ${r0(x.sugar)} g, kolesterol ${r0(x.chol)} mg.
+Daftar: ${list.length?list.map(e=>e.meal+': '+e.name+' ('+e.portion+', '+r0(e.kcal)+' kkal)').join('; '):'belum ada'}.`;
+  try{const out=await post({mode:'advice',context:ctx});$('#adv').textContent=String(out.text||'')}
+  catch(e){$('#adv').textContent=e.message}
+  finally{b.disabled=false}
+}
+$('#go').addEventListener('click',analyze);
+$('#food').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))analyze()});
+$('#img').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{imgBlob=await shrink(f);const t=$('#thumb');t.querySelector('img').src=URL.createObjectURL(imgBlob);t.style.display='flex';aisay('Foto dipilih. Tambahkan keterangan bila perlu, lalu tekan Analisis.')}
+  catch(err){imgBlob=null;aisay('Foto tidak bisa dibaca. Coba foto lain.',1)}
+  e.target.value='';
+});
+$('#unimg').addEventListener('click',()=>{imgBlob=null;$('#thumb').style.display='none'});
+$('#tries').innerHTML=['Nasi uduk + telur balado + teh tawar','Gado-gado 1 porsi dan es jeruk','Soto ayam + nasi setengah piring'].map(t=>`<button type="button">${esc(t)}</button>`).join('');
+$('#tries').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#food').value=b.textContent;$('#food').focus()});
+$('#res').addEventListener('input',e=>{const n=e.target.dataset.q;if(n==null)return;pending.items[n].q=Math.max(0,+e.target.value||0);
+  const id=e.target.id,pos=e.target.selectionStart;renderPending();const el=document.getElementById(id);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(_){}}});
+$('#res').addEventListener('click',e=>{
+  if(e.target.id==='drop'){pending=null;renderPending()}
+  if(e.target.id==='save'&&pending){addItems(pending.items.filter(i=>i.q>0).map(i=>scale(i,i.q)));pending=null;renderPending();$('#food').value='';imgBlob=null;$('#thumb').style.display='none';aisay('Tersimpan.')}
+});
+$('#ask').addEventListener('click',advise);
+fetch(API).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ai){aiOn=true;$('#aibox').hidden=false;$('#aiadv').hidden=false}}).catch(()=>{});
 
 /* ---- boot ---- */
 try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s){entries=(s.entries||[]).map(cleanE);if(s.profile)profile=cleanP(s.profile)}}catch(e){}

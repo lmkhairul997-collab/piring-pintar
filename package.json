@@ -1,0 +1,9 @@
+{
+  "name": "piring-pintar",
+  "private": true,
+  "type": "module",
+  "description": "Piring Pintar: pencatat gizi harian dengan analisis AI",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0"
+  }
+}
