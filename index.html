@@ -114,6 +114,51 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .tips{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px}
 .tips li::marker{color:var(--acc)}
+.hi{margin:6px 0 0;opacity:.9;font-weight:500}
+.tr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pbtn{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:6px 14px;border:0;border-radius:12px;background:rgba(255,255,255,.12);color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.pbtn:hover{background:rgba(255,255,255,.2)}
+#ob{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+#ob[hidden]{display:none}
+.obs{max-width:640px;margin:0 auto;padding:0 max(4vw,16px) 40px}
+.obhead{background:var(--band);color:var(--bandink);margin:0 calc(-1 * max(4vw,16px)) 18px;padding:28px max(4vw,16px) 22px}
+.obhead h2{margin:0;font-size:clamp(28px,6vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.obhead p{margin:8px 0 0;opacity:.9}
+.f{display:grid;gap:6px;margin:0 0 16px;border:0;padding:0;font-weight:700;font-size:15px}
+.f legend{padding:0;margin-bottom:6px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.u{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--sheet);padding-right:10px}
+.u input{border:0!important;min-width:0}
+.u i{font-style:normal;font-weight:500;color:var(--mute);font-size:14px}
+.u:focus-within{outline:3px solid var(--kc);outline-offset:2px}
+.u input:focus-visible{outline:0}
+.seg2{display:flex;flex-wrap:wrap;gap:6px}
+.seg2 button,.opts2 button{flex:1 1 120px;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:var(--sheet);cursor:pointer;font:inherit;font-weight:500;padding:8px 12px}
+.opts2{display:grid;gap:6px}
+.opts2 button{text-align:left;display:grid;gap:2px}
+.opts2 span{font-size:14px;color:var(--mute);font-weight:400}
+.seg2 button[aria-pressed=true],.opts2 button[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--sheet));font-weight:700;box-shadow:inset 0 0 0 1px var(--acc)}
+.res{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:18px;margin:4px 0 14px}
+.res:empty{display:none}
+.big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.big b{font-size:clamp(40px,10vw,56px);font-weight:800;line-height:1;color:var(--acc);font-variant-numeric:tabular-nums}
+.big span{font-weight:700}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px;margin-top:14px}
+.kv div{background:var(--chip);border-radius:10px;padding:8px 10px}
+.kv b{display:block;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kv span{font-size:13px;color:var(--mute)}
+.bmi{margin-top:14px}
+.bmi .scale{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,#7fb2e5 0 18%,#5fbf7f 18% 63%,#f0c43a 63% 75%,#e2553f 75%)}
+.bmi .pin{position:absolute;top:-5px;width:4px;height:20px;border-radius:2px;background:var(--ink);transform:translateX(-2px)}
+.bmi .lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.meals4{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.meals4 li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:4px 0}
+.meals4 b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.warn{background:color-mix(in srgb,var(--kc) 18%,var(--sheet));border-radius:10px;padding:10px 12px;margin-top:12px;font-size:15px}
+.obact{display:flex;flex-wrap:wrap;gap:8px;position:sticky;bottom:0;background:var(--bg);padding:12px 0}
+.obact .btn{flex:1 1 200px}
+.meal h3 em{font-style:normal;font-weight:500;color:var(--mute)}
+@media(max-width:600px){.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.u{padding-right:6px}.u i{font-size:13px}}
 .note{font-size:13px;color:var(--mute);margin:12px 0 0}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,200px) minmax(0,1fr)}.week{grid-column:1/-1}main{grid-template-columns:1fr}}
 @media(max-width:600px){.lims{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.ring{max-width:190px}#dlabel{min-width:120px}.targets{grid-template-columns:repeat(2,minmax(0,1fr))}.man{grid-template-columns:1fr 1fr}.man button{grid-column:1/-1}th,td{padding:6px 4px;font-size:13px}}
@@ -124,8 +169,9 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 <section class="band">
 <div class="in">
   <div class="top">
-    <h1>Piring Pintar</h1>
-    <div class="dnav"><button type="button" id="prev" aria-label="Hari sebelumnya">‹</button><span id="dlabel">Hari ini</span><button type="button" id="next" aria-label="Hari berikutnya">›</button></div>
+    <div><h1>Piring Pintar</h1><p class="hi" id="hi"></p></div>
+    <div class="tr"><button type="button" class="pbtn" id="openp" aria-label="Atur profil"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Profil</button>
+    <div class="dnav"><button type="button" id="prev" aria-label="Hari sebelumnya">‹</button><span id="dlabel">Hari ini</span><button type="button" id="next" aria-label="Hari berikutnya">›</button></div></div>
   </div>
   <div class="hero">
     <div class="ring" aria-live="polite">
@@ -178,21 +224,43 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
     <ul id="tips" class="tips"></ul>
   </section>
   <section class="card">
-    <h2>Profil & target</h2>
-    <form id="prof" class="grid2">
-      <label>Jenis kelamin<select id="sex"><option value="p">Perempuan</option><option value="l">Laki-laki</option></select></label>
-      <label>Usia (tahun)<input type="number" id="age" min="10" max="100" value="28"></label>
-      <label>Berat (kg)<input type="number" id="w" min="25" max="300" step="0.1" value="60"></label>
-      <label>Tinggi (cm)<input type="number" id="h" min="100" max="230" value="162"></label>
-      <label>Aktivitas<select id="act"><option value="1.2">Jarang bergerak</option><option value="1.375" selected>Ringan (1–3x/minggu)</option><option value="1.55">Sedang (3–5x/minggu)</option><option value="1.725">Tinggi (6–7x/minggu)</option></select></label>
-      <label>Tujuan<select id="goal"><option value="-400">Turunkan berat</option><option value="0" selected>Jaga berat</option><option value="300">Naikkan berat</option></select></label>
-    </form>
+    <h2>Kebutuhan gizimu</h2>
+    <div id="psum"></div>
     <div class="targets" id="tg"></div>
+    <div class="row"><button class="ghost" type="button" id="editp">Ubah profil</button></div>
     <p class="note">Target dihitung dengan rumus Mifflin-St Jeor. Batas gula 50 g/hari mengikuti anjuran Kemenkes (gula, garam, lemak); batas kolesterol 300 mg/hari mengikuti pedoman umum. Nilai gizi adalah perkiraan per porsi umum, bukan saran medis. Untuk kondisi kesehatan khusus, konsultasikan dengan ahli gizi atau dokter.</p>
     <p class="note" id="mode">Memuat…</p>
   </section>
 </div>
 </main>
+<div id="ob" role="dialog" aria-modal="true" aria-labelledby="obt" hidden>
+ <form id="obf" class="obs" novalidate>
+  <div class="obhead">
+   <h2 id="obt">Atur profilmu</h2>
+   <p>Kami hitung kebutuhan kalori dan gizi harianmu dari data ini. Data hanya disimpan di perangkat ini.</p>
+  </div>
+  <label class="f">Nama panggilan (opsional)<input type="text" id="o-name" maxlength="30" autocomplete="given-name" placeholder="mis. Rina"></label>
+  <fieldset class="f"><legend>Jenis kelamin</legend><div class="seg2" id="o-sex">
+   <button type="button" data-v="p">Perempuan</button><button type="button" data-v="l">Laki-laki</button></div></fieldset>
+  <div class="three">
+   <label class="f">Usia<span class="u"><input type="number" id="o-age" min="15" max="90" inputmode="numeric" required><i>tahun</i></span></label>
+   <label class="f">Berat<span class="u"><input type="number" id="o-w" min="30" max="250" step="0.1" inputmode="decimal" required><i>kg</i></span></label>
+   <label class="f">Tinggi<span class="u"><input type="number" id="o-h" min="120" max="220" inputmode="numeric" required><i>cm</i></span></label>
+  </div>
+  <fieldset class="f"><legend>Seberapa aktif kamu?</legend><div class="opts2" id="o-act">
+   <button type="button" data-v="1.2"><b>Jarang bergerak</b><span>Kerja duduk, hampir tidak olahraga</span></button>
+   <button type="button" data-v="1.375"><b>Ringan</b><span>Olahraga ringan 1–3 kali seminggu</span></button>
+   <button type="button" data-v="1.55"><b>Sedang</b><span>Olahraga 3–5 kali seminggu</span></button>
+   <button type="button" data-v="1.725"><b>Aktif</b><span>Olahraga berat 6–7 kali seminggu</span></button>
+   <button type="button" data-v="1.9"><b>Sangat aktif</b><span>Kerja fisik berat atau latihan 2x sehari</span></button>
+  </div></fieldset>
+  <fieldset class="f"><legend>Tujuanmu</legend><div class="seg2" id="o-goal">
+   <button type="button" data-v="-500">Turunkan berat</button><button type="button" data-v="0">Jaga berat</button><button type="button" data-v="300">Naikkan berat</button></div></fieldset>
+  <section class="res" id="o-res" aria-live="polite"></section>
+  <p class="msg err" id="o-err"></p>
+  <div class="obact"><button class="btn" type="submit" id="o-save">Simpan dan mulai</button><button class="ghost" type="button" id="o-cancel">Batal</button></div>
+ </form>
+</div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -244,9 +312,9 @@ const FOODS=[
 
 function targets(p){
   const bmr=10*p.w+6.25*p.h-5*p.age+(p.sex==='l'?5:-161);
-  const kcal=Math.max(1200,Math.round((bmr*p.act+ +p.goal)/10)*10);
+  const min=p.sex==='l'?1500:1200,kcal=Math.max(min,Math.round((bmr*p.act+ +p.goal)/10)*10);
   const pr=Math.round(p.w*(p.goal<0?1.4:1.2)),fa=Math.round(kcal*.28/9),cb=Math.max(0,Math.round((kcal-pr*4-fa*9)/4));
-  return{kcal,p:pr,c:cb,f:fa,fiber:p.sex==='l'?36:32,sugar:50,chol:300};
+  return{kcal,min,p:pr,c:cb,f:fa,fiber:p.sex==='l'?36:32,sugar:50,chol:300};
 }
 const sum=list=>list.reduce((a,e)=>{for(const k of['kcal','p','c','f','fiber','sugar','chol'])a[k]+=+e[k]||0;return a},{kcal:0,p:0,c:0,f:0,fiber:0,sugar:0,chol:0});
 const ofDay=k=>entries.filter(e=>e.date===k).sort((a,b)=>a.at-b.at);
@@ -278,7 +346,8 @@ function renderLog(){
   if(!list.length){$('#log').innerHTML='<p class="empty">Belum ada makanan tercatat. Ketik atau foto makananmu di kartu "Catat makanan".</p>';return}
   $('#log').innerHTML=MEALS.map(([m,n])=>{
     const l=list.filter(e=>e.meal===m);if(!l.length)return '';
-    return `<div class="meal"><h3>${n}<span>${r0(sum(l).kcal)} kkal</span></h3>${l.map(e=>
+    const goal=Math.round(targets(profile).kcal*SPLIT.find(x=>x[0]===m)[2]/10)*10;
+    return `<div class="meal"><h3>${n}<span>${r0(sum(l).kcal)} <em>/ ±${goal.toLocaleString('id-ID')}</em> kkal</span></h3>${l.map(e=>
       `<div class="ent"><div class="n">${esc(e.name)}<small>${esc(e.portion)} · P ${r1(e.p)} g · K ${r1(e.c)} g · L ${r1(e.f)} g · Gula ${r1(e.sugar)} g · Kol. ${r0(e.chol)} mg</small></div><span class="k">${r0(e.kcal)} kkal</span><button class="x" type="button" data-del="${esc(e.id)}" aria-label="Hapus ${esc(e.name)}">×</button></div>`).join('')}</div>`;
   }).join('');
 }
@@ -289,17 +358,93 @@ function renderTargets(){
 function renderMeals(){
   $('#meals').innerHTML=MEALS.map(([m,n])=>`<button type="button" data-m="${m}" aria-pressed="${m===meal}">${n}</button>`).join('');
 }
-function render(){renderTop();renderLog();renderTargets();if(typeof tips==='function')tips()}
+function render(){renderTop();renderLog();renderTargets();renderSummary();if(typeof tips==='function')tips()}
 
 /* ---- storage ---- */
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({entries,profile}))}catch(e){}}
 function putEntry(e){if(store)store.doc(e.id).set({...e,kind:'e'}).catch(()=>say('Gagal menyimpan. Coba lagi.',1));else saveLocal()}
 function delEntry(id){if(store)store.doc(id).delete().catch(()=>say('Gagal menghapus.',1));else saveLocal()}
 let profT=0;
-function putProfile(){clearTimeout(profT);profT=setTimeout(()=>{if(store)store.doc('profil').set({...profile,kind:'profil'}).catch(()=>{});else saveLocal()},600)}
+function putProfile(){if(store)store.doc('profil').set({...profile,kind:'profil'}).catch(()=>{});else saveLocal()}
 const cleanE=e=>({id:String(e.id),date:/^\d{4}-\d{2}-\d{2}$/.test(e.date)?e.date:TODAY,meal:MEALS.some(m=>m[0]===e.meal)?e.meal:'camilan',name:String(e.name||'Makanan').slice(0,80),portion:String(e.portion||'').slice(0,60),kcal:+e.kcal||0,p:+e.p||0,c:+e.c||0,f:+e.f||0,fiber:+e.fiber||0,sugar:+e.sugar||0,chol:+e.chol||0,at:+e.at||0});
-const cleanP=p=>({sex:p.sex==='l'?'l':'p',age:+p.age||28,w:+p.w||60,h:+p.h||162,act:+p.act||1.375,goal:+p.goal||0});
-function fillProfile(){for(const k of['sex','age','w','h','act','goal'])$('#'+k).value=String(profile[k])}
+const cleanP=p=>({sex:p.sex==='l'?'l':'p',age:+p.age||28,w:+p.w||60,h:+p.h||162,act:+p.act||1.375,goal:+p.goal||0,name:String(p.name||'').slice(0,30),set:!!p.set});
+function fillProfile(){
+  $('#hi').textContent=profile.set?'Halo'+(profile.name?', '+profile.name:'')+'! Targetmu '+targets(profile).kcal.toLocaleString('id-ID')+' kkal sehari.':'';
+}
+/* body numbers */
+function calc(p){
+  const bmr=Math.round(10*p.w+6.25*p.h-5*p.age+(p.sex==='l'?5:-161));
+  const tdee=Math.round(bmr*p.act/10)*10;
+  const m=p.h/100,bmi=p.w/(m*m);
+  const cat=bmi<17?'Kurus berat':bmi<18.5?'Kurus':bmi<=25?'Normal':bmi<=27?'Gemuk ringan':'Gemuk berat';
+  return{bmr,tdee,bmi,cat,lo:18.5*m*m,hi:25*m*m};
+}
+const SPLIT=[['sarapan','Sarapan',.25],['siang','Makan siang',.30],['malam','Makan malam',.25],['camilan','Camilan (1–2 kali)',.20]];
+function resultHTML(p){
+  const T=targets(p),C=calc(p),f=n=>Math.round(n).toLocaleString('id-ID');
+  const g=+p.goal,goalTxt=g<0?'untuk turun sekitar 0,5 kg per minggu':g>0?'untuk naik perlahan sekitar 0,25 kg per minggu':'untuk menjaga berat badan';
+  let warn='';
+  if(g<0&&C.bmi<18.5)warn='IMT-mu sudah di bawah normal. Menurunkan berat tidak disarankan; pertimbangkan tujuan "Jaga berat" atau konsultasi dengan tenaga kesehatan.';
+  else if(g<0&&C.bmi<=22)warn='Berat badanmu sudah di rentang normal. Kalau ingin turun, lakukan perlahan dan tetap cukupi protein.';
+  else if(g>0&&C.bmi>25)warn='IMT-mu di atas normal. Kalau tujuanmu menambah otot, tetap pilih makanan tinggi protein dan imbangi dengan latihan kekuatan.';
+  if(T.kcal<=T.min)warn+=(warn?' ':'')+'Target sudah di batas minimum aman ('+f(T.min)+' kkal). Jangan makan di bawah angka ini tanpa pengawasan.';
+  const pos=Math.max(0,Math.min(100,(C.bmi-14)/(32-14)*100));
+  return `<div class="big"><b>${f(T.kcal)}</b><span>kkal per hari</span></div>
+  <p style="margin:6px 0 0;color:var(--mute)">Kebutuhan kalori harianmu ${goalTxt}.</p>
+  <div class="kv">
+   <div><b>${f(C.bmr)} kkal</b><span>Kalori dasar (istirahat total)</span></div>
+   <div><b>${f(C.tdee)} kkal</b><span>Untuk menjaga berat saat ini</span></div>
+   <div><b>${f(T.p)} g</b><span>Protein</span></div>
+   <div><b>${f(T.c)} g</b><span>Karbohidrat</span></div>
+   <div><b>${f(T.f)} g</b><span>Lemak</span></div>
+   <div><b>${f(T.fiber)} g</b><span>Serat (minimal)</span></div>
+   <div><b>maks ${T.sugar} g</b><span>Gula</span></div>
+   <div><b>maks ${T.chol} mg</b><span>Kolesterol</span></div>
+  </div>
+  <div class="bmi"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><b>IMT ${C.bmi.toFixed(1).replace('.',',')}</b> · ${C.cat}</span><span style="color:var(--mute)">Berat ideal ${f(C.lo)}–${f(C.hi)} kg</span></div>
+   <div class="scale" style="margin-top:8px"><i class="pin" style="left:${pos}%"></i></div>
+   <div class="lbl"><span>Kurus</span><span>Normal</span><span>Gemuk</span></div></div>
+  <h3 style="margin:16px 0 0;font-size:16px">Pembagian per waktu makan</h3>
+  <ul class="meals4">${SPLIT.map(([,n,r])=>`<li><span>${n}</span><b>± ${f(Math.round(T.kcal*r/10)*10)} kkal</b></li>`).join('')}</ul>
+  ${warn?`<div class="warn">${esc(warn)}</div>`:''}`;
+}
+let draft=null,firstRun=false;
+function obRead(){
+  const v=id=>$('#'+id).value;
+  return cleanP({...draft,name:v('o-name').trim(),age:v('o-age'),w:v('o-w'),h:v('o-h')});
+}
+function obValid(p){
+  const a=+$('#o-age').value,w=+$('#o-w').value,h=+$('#o-h').value;
+  if(!(a>=15&&a<=90))return 'Isi usia 15–90 tahun.';
+  if(!(w>=30&&w<=250))return 'Isi berat 30–250 kg.';
+  if(!(h>=120&&h<=220))return 'Isi tinggi 120–220 cm.';
+  return '';
+}
+function obPress(){
+  for(const [id,k] of [['o-sex','sex'],['o-act','act'],['o-goal','goal']])
+    $('#'+id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===+draft[k]||b.dataset.v===draft[k])));
+}
+function obUpdate(){
+  const err=obValid();$('#o-err').textContent='';
+  if(err){$('#o-res').innerHTML='';return}
+  draft=obRead();$('#o-res').innerHTML=resultHTML(draft);
+}
+function openProfile(first){
+  firstRun=!!first;draft={...profile};
+  $('#o-name').value=profile.name||'';
+  $('#o-age').value=profile.set?profile.age:'';$('#o-w').value=profile.set?profile.w:'';$('#o-h').value=profile.set?profile.h:'';
+  $('#obt').textContent=first?'Selamat datang! Atur profilmu dulu':'Ubah profil';
+  $('#o-cancel').hidden=!!first;$('#o-save').textContent=first?'Simpan dan mulai':'Simpan';
+  obPress();obUpdate();$('#ob').hidden=false;document.body.style.overflow='hidden';$('#ob').scrollTop=0;
+  setTimeout(()=>(first?$('#o-name'):$('#o-save')).focus(),50);
+}
+function closeProfile(){$('#ob').hidden=true;document.body.style.overflow='';$('#openp').focus()}
+function renderSummary(){
+  const C=calc(profile),f=n=>Math.round(n).toLocaleString('id-ID');
+  $('#psum').innerHTML=profile.set?`<p style="margin:0 0 4px">${esc(profile.sex==='l'?'Laki-laki':'Perempuan')}, ${profile.age} tahun, ${String(profile.w).replace('.',',')} kg, ${profile.h} cm · IMT ${C.bmi.toFixed(1).replace('.',',')} (${C.cat})</p>
+   <p style="margin:0;color:var(--mute);font-size:15px">Kalori dasar ${f(C.bmr)} kkal · menjaga berat ${f(C.tdee)} kkal · berat ideal ${f(C.lo)}–${f(C.hi)} kg</p>`
+   :'<p style="margin:0">Profil belum diatur. Target di bawah masih angka umum.</p>';
+}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 function addItems(items){
@@ -353,13 +498,25 @@ $('#log').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if
 $('#bars').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;day=b.dataset.k;render()});
 $('#prev').addEventListener('click',()=>{day=shift(day,-1);render()});
 $('#next').addEventListener('click',()=>{if(day<TODAY){day=shift(day,1);render()}});
-$('#prof').addEventListener('input',()=>{profile=cleanP({sex:$('#sex').value,age:$('#age').value,w:$('#w').value,h:$('#h').value,act:$('#act').value,goal:$('#goal').value});render();putProfile()});
+for(const [id,k] of [['o-sex','sex'],['o-act','act'],['o-goal','goal']])
+  $('#'+id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;draft[k]=k==='sex'?b.dataset.v:+b.dataset.v;obPress();obUpdate()});
+$('#obf').addEventListener('input',obUpdate);
+$('#obf').addEventListener('submit',e=>{e.preventDefault();
+  const err=obValid();if(err){$('#o-err').textContent=err;return}
+  profile={...obRead(),set:true};putProfile();fillProfile();render();closeProfile();
+  if(firstRun)say('Profil tersimpan. Target harianmu '+targets(profile).kcal.toLocaleString('id-ID')+' kkal.');
+});
+$('#o-cancel').addEventListener('click',closeProfile);
+$('#ob').addEventListener('keydown',e=>{if(e.key==='Escape'&&!firstRun)closeProfile()});
+$('#openp').addEventListener('click',()=>openProfile(false));
+$('#editp').addEventListener('click',()=>openProfile(false));
 
 /* ---- boot ---- */
 try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s){entries=(s.entries||[]).map(cleanE);if(s.profile)profile=cleanP(s.profile)}}catch(e){}
 renderMeals();fillProfile();render();
 $('#mode').textContent='Catatanmu disimpan di perangkat ini saja dan tidak dikirim ke mana pun.';
 fillFoods();tips();
+if(!profile.set)openProfile(true);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 }

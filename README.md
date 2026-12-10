@@ -8,7 +8,7 @@ Pencatat gizi harian yang bisa dipasang di ponsel (PWA) dan dipakai tanpa intern
 - Daftar lebih dari 50 makanan dan minuman Indonesia, lengkap dengan pencarian.
 - Tambah makanan sendiri dari label kemasan, lalu simpan ke daftar pribadi.
 - Pantau kalori, protein, karbohidrat, lemak, serat, gula (maks. 50 g) dan kolesterol (maks. 300 mg).
-- Target harian dihitung dari profil (rumus Mifflin-St Jeor).
+- Pengaturan profil saat pertama dibuka: kebutuhan kalori, IMT, berat ideal, makro dan pembagian kalori per waktu makan (rumus Mifflin-St Jeor).
 - Grafik 7 hari dan saran otomatis berdasarkan catatan hari itu.
 - Data hanya disimpan di perangkat pengguna (localStorage), tidak dikirim ke server.
 
